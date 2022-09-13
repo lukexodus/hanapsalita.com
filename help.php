@@ -32,7 +32,7 @@ include "header.php";
         <p>The site currently only support the Tagalog language. Support for other Philippine languages will be added in the future.</p>
 
         <h2>Anagram Solver | Unscrambler</h2>
-        <p>This tool find words that can be formed from a jumbled or mixed set of letters. It both find words that are the exact matches or close matches of the specified keyword. Exact matches are those that both have the same letters and have the same number of the letters as in the count number every letter in the specified keyword. Close matches are those that have the same letters but doesn't necessarily have to have the same number of letters as in the count number of the letters in the specified keyword.</p>
+        <p>This tool find words that can be formed from a jumbled or mixed set of letters. It both find words that are the exact matches or close matches of the specified keyword. Exact matches are those that both have the same letters and have the same number of the letters as in the count number of every letter in the specified keyword. Close matches are those that have the same letters but doesn't necessarily have to have the same number of letters as in the count number of the letters in the specified keyword.</p>
 
         <p>As with the other tools, you can directly use this tool by using the url:<br>hanapsalita.com<wbr>/unscramble_<b>keyword</b><br>This tells the site to unscramble the set of letters specified in the <b>keyword</b>.</p>
 
