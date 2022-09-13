@@ -1,0 +1,261 @@
+<?php
+require_once "model/search_stats_db.php";
+require_once "model/word_db.php";
+require_once "util.php";
+require_once "config-variables.php";
+
+if (isset($_GET['start_with']) || isset($_GET['contain']) || isset($_GET['end_in']) ) {
+    $language = $_GET['language'];
+
+    $startWithInputted = $_GET['start_with'] !== '';
+    $containInputted = $_GET['contain'] !== '';
+    $endInInputted = $_GET['end_in'] !== '';
+
+    $thisUrl = "${language}_words_that";
+    $startWith = strtolower(cleanWord(trim(filter_input(INPUT_GET, 'start_with', FILTER_SANITIZE_ADD_SLASHES))));
+    $contain = strtolower(cleanWord(trim(filter_input(INPUT_GET, 'contain', FILTER_SANITIZE_ADD_SLASHES))));
+    $endIn = strtolower(cleanWord(trim(filter_input(INPUT_GET, 'end_in', FILTER_SANITIZE_ADD_SLASHES))));
+    if (isset($_GET['redirect'])) {
+        if ($startWithInputted) { $thisUrl .= "_start_with_${startWith}"; }
+        if ($containInputted) { $thisUrl .= "_contain_${contain}"; }
+        if ($endInInputted) { $thisUrl .= "_end_in_${endIn}"; }
+    }
+
+     if ($_GET['redirect'] === 'redirect') {
+         unset($_GET['redirect']);
+         $redirectUrl = "/" . $thisUrl;
+         header("Location: ${redirectUrl}");
+         die();
+     }
+
+    if (!$startWithInputted && !$endInInputted && !$containInputted) {
+        $inputForgotten = $inputForgottenText;
+        $queryInputted = false;
+    } else {
+        $queryInputted = true;
+        $tooManyStartWithInputted = strlen($startWith) > 60;
+        $tooManyContainInputted = strlen($contain) > 60;
+        $tooManyEndInInputted = strlen($endIn) > 60;
+        $tooManyInputted = $tooManyStartWithInputted || $tooManyContainInputted || $tooManyEndInInputted;
+        if ($tooManyInputted) {
+            $tooManyInputtedReminder = $tooManyInputtedReminderText;
+        }
+    }
+}
+
+$startWithNotNull = $_GET['start_with'] !== null;
+$containNotNull = $_GET['contain'] !== null;
+$endInNotNull = $_GET['end_in'] !== null;
+
+$argsNum = 0;
+if ($startWithNotNull) { ++$argsNum; }
+if ($containNotNull) { ++$argsNum; }
+if ($endInNotNull) { ++$argsNum; }
+
+$startWithWrapped = "<span class=\"keyword start-with\">" . $startWith . "</span>";
+$containWrapped = "<span class=\"keyword contain\">" . $contain . "</span>";
+$endInWrapped = "<span class=\"keyword end-in\">" . $endIn . "</span>";
+$startWithUpper = strtoupper($startWith);
+$containUpper = strtoupper($contain);
+$endInUpper = strtoupper($endIn);
+
+$wordsInLang = ["tagalog"=>"Mga Salitang", "cebuano"=>"Mga Salitang", "ilocano"=>"Sasao Nga", "hiligaynon"=>"Mga Salitang"];
+$startWithInLang = ["tagalog"=>"Nagsisimula Sa", "cebuano"=>"Nagsisimula Sa", "ilocano"=>"Agrugi Ti", "hiligaynon"=>"Nagsisimula Sa"];
+$containInLang = ["tagalog"=>"Naglalaman Ng", "cebuano"=>"Naglalaman Ng", "ilocano"=>"Aglaon Ti", "hiligaynon"=>"Naglalaman Ng"];
+$andInLang = ["tagalog"=>"At", "cebuano"=>"At", "ilocano"=>"Kin", "hiligaynon"=>"At"];
+$endInInLang = ["tagalog"=>"Nagtatapos Sa", "cebuano"=>"Nagtatapos Sa", "ilocano"=>"Agudi Ti", "hiligaynon"=>"Nagtatapos Sa"];
+
+$engWords = "Words That";
+$engStartWith = "Start With";
+$engContain = "Contain";
+$engAnd = "And";
+$engEndIn = "End In";
+
+if ($argsNum === 1) {
+    if ($startWithNotNull) {
+        $phrase = "$wordsInLang[$language] $startWithInLang[$language] ${startWithWrapped}";
+        $phrasePure = "$wordsInLang[$language] $startWithInLang[$language] ${startWithUpper}";
+        $phraseEng = "${engStartWith} ${startWithWrapped}";
+    }
+    elseif ($containNotNull) {
+        $phrase = "$wordsInLang[$language] $containInLang[$language] ${containWrapped}";
+        $phrasePure = "$wordsInLang[$language] $containInLang[$language] ${containUpper}";
+        $phraseEng = "${engContain} ${containWrapped}";
+    }
+    elseif ($endInNotNull) {
+        $phrase = "$wordsInLang[$language] $endInInLang[$language] ${endInWrapped}";
+        $phrasePure = "$wordsInLang[$language] $endInInLang[$language] ${endInUpper}";
+        $phraseEng = "${engEndIn} ${endInWrapped}";;
+    }
+}
+elseif ($argsNum === 2) {
+    if ($startWithNotNull && $containNotNull) {
+        $phrase = "$wordsInLang[$language] $startWithInLang[$language] ${startWithWrapped} $andInLang[$language] $containInLang[$language] ${containWrapped}";
+        $phrasePure = "$wordsInLang[$language] $startWithInLang[$language] ${startWithUpper} $andInLang[$language] $containInLang[$language] ${containUpper}";
+        $phraseEng = "${engStartWith} ${startWithWrapped} ${engAnd} ${engContain} ${containWrapped}";
+    }
+    elseif ($startWithNotNull && $endInNotNull) {
+        $phrase = "$wordsInLang[$language] $startWithInLang[$language] ${startWithWrapped} $andInLang[$language] $endInInLang[$language] ${endInWrapped}";
+        $phrasePure = "$wordsInLang[$language] $startWithInLang[$language] ${startWithUpper} $andInLang[$language] $endInInLang[$language] ${endInUpper}";
+        $phraseEng = "${engStartWith} ${startWithWrapped} ${engAnd} ${engEndIn} ${endInWrapped}";
+    }
+    elseif ($containNotNull && $endInNotNull) {
+        $phrase = "$wordsInLang[$language] $containInLang[$language] ${containWrapped} $andInLang[$language] $endInInLang[$language] ${endInWrapped}";
+        $phrasePure = "$wordsInLang[$language] $containInLang[$language] ${containUpper} $andInLang[$language] $endInInLang[$language] ${endInUpper}";
+        $phraseEng = "${engContain} ${containWrapped} ${engAnd} ${engEndIn} ${endInWrapped}";
+    }
+}
+elseif ($argsNum === 3) {
+    $phrase = "$wordsInLang[$language] $startWithInLang[$language] ${startWithWrapped}, $containInLang[$language] ${containWrapped}, $andInLang[$language] $endInInLang[$language] ${endInWrapped}";
+    $phrasePure = "$wordsInLang[$language] $startWithInLang[$language] ${startWithUpper}, $containInLang[$language] ${containUpper}, $andInLang[$language] $endInInLang[$language] ${endInUpper}";
+    $phraseEng = "${engStartWith} ${startWithWrapped}, ${engContain} ${containWrapped}, ${engAnd} ${engEndIn} ${endInWrapped}";
+}
+
+$phrasePure .= " | Search Words By Parts";
+
+$action = "search-by-parts";
+include 'header.php';
+?>
+
+<div class="content-container">
+<aside class="tools">
+    <div class="tools-container">
+        <div class="tool-container search-by-parts">
+            <header class="tool-header">
+                <h1><span class="tool-title"><?php echo $searchToolTitle; ?></span></h1>
+            </header>
+            <div class="form-wrapper">
+                <form action="search.php" method="get">
+                    <input type="submit" value="Find">
+                    <select name="language"  title="Support for other Philippine languages will be added in the future.">
+                        <option value="tagalog">Tagalog</option>
+                        <!--<option value="cebuano">Cebuano</option>-->
+                        <!--<option value="ilocano">Ilocano</option>-->
+                        <!--<option value="hiligaynon">Hiligaynon</option>-->
+                    </select>
+                    Words That
+                    <div class="parts-inputs">
+                        <div class="text-field">
+                            <input type="text" maxlength="60" name="start_with" id="start_with">
+                            <label for="start_with">Start With</label><span>Start With</span>
+                        </div>
+                        <div class="text-field">
+                            <input type="text" maxlength="60" name="contain" id="contain">
+                            <label for="contain">Contain</label><span>Contain</span>
+                        </div>
+                        <div class="text-field">
+                            <input type="text" maxlength="60" name="end_in" id="end_in">
+                            <label for="end_in">End In</label><span>End In</span>
+                        </div>
+                    </div>
+                    <input type="hidden" name="redirect" value="redirect">
+                </form>
+                <?php if ($inputForgotten) { echo "<small class=\"warning\">" . $inputForgotten . "</small><br>"; } ?>
+                <?php if ($tooManyInputtedReminder) { echo "<small class=\"warning\">" . $tooManyInputtedReminder . "</small>"; } ?>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<?php
+if ($queryInputted) {
+    if (!$tooManyInputted) {
+        $wordRecords = WordsDB::getWordsByParts($language, $startWith, $contain, $endIn, $startWithInputted, $containInputted, $endInInputted);
+        $wordsFound = count($wordRecords) != 0;
+        $thisUrl = substr($_SERVER['REQUEST_URI'], 1);
+        SearchStatsDB::countVisit($thisUrl, $wordsFound);
+        if ($wordsFound) {
+            $lengthStep = -1;
+            $firstStepFinished = false;
+            $adStep = 0;
+            $itemNum = 0;
+
+            echo "<div class=\"main-content-container\">";
+            echo "<div class=\"ads in-list\">$ads</div>";
+            echo "<main><section class=\"main-content\">";
+            echo "<h1 lang=\"tl\">${phrase}</h1>";
+            foreach ($wordRecords as $wordRecord) {
+                $word = $wordRecord['word']; $length = $wordRecord['length'];
+                $language = $wordRecord['lang'];
+                $wordLanguage = ucfirst($languagesSupported[$wordRecord['lang']]);
+                $verbBaseForm = $wordRecord['verb_base_form'];
+                $classes = ["word-unit"];
+                $category = $categories[$wordRecord['category']];
+                if (in_array($wordRecord['category'], array_keys($categories), true)) { $classes[] = $categoryClassesOptions[$wordRecord['category']]; }
+                $classesString = implode(" ", $classes);
+                $wordInfo = "title=\"${category}";
+
+                if ($category === "Verb Conjugation") {
+                    $wordInfo .= " | Base Form: ${verbBaseForm}\"";
+                }
+                elseif ($category === "Verb") {
+                    $wordInfo .= " | In Base Form\"";
+                }
+                else { $wordInfo .= "\""; }
+
+                $wordElement = "<li lang=\"tl\"><span class=\"${classesString}\" ${wordInfo}>${word}</span></li>";
+                $endTags = $firstStepFinished ? "</ul></section>": "";
+                $wordGroupHeader = "<section class=\"word-group-by-length\"><h3>${length} Letter ${wordLanguage} Words That ${phraseEng}</h3><ul class=\"word-list\">";
+
+                if ($length !== $lengthStep) {
+                    ++$adStep;
+                    ++$itemNum;
+                    echo $endTags;
+                    if ((($adStep % $adThreshold) === 0) || ($itemNum >= $itemNumQualifier)) {
+                        echo "<div class=\"ads in-list\">$ads</div>";
+                        $itemNum = 0;
+                    }
+                    echo $wordGroupHeader; echo $wordElement;
+                }
+                else {
+                    ++$itemNum;
+                    echo $wordElement;
+                }
+
+                $firstStepFinished = true; 
+                $lengthStep = $length;
+            } echo "</ul></section></section></main></div>";
+
+            echo "<div class=\"ads ads1\">$ads</div>";
+
+            $sublists = getSublists($thisUrl, $argsNum, $startWith, $contain, $endIn, $startWithNotNull, $containNotNull, $endInNotNull);
+            if ($sublists) {
+                $otherListsTitle = $argsNum === 1 ? "Word Sublists" : "Related Searches";
+                echo "<aside class=\"sublists\"><div class=\"sublists-container\">
+                <h3>$otherListsTitle</h3><ul class=\"search-list\">";
+                foreach ($sublists as $subsearch) {
+                    $search = $subsearch->search;
+                    if ($thisUrl === $search) {continue;};
+                    $linkTitle = formatTitle($search);
+                    echo "<li><a href=\"${search}\">${linkTitle}</a></li>";
+                }
+
+            echo "</ul></div></aside>"; 
+            }
+        }
+
+        else {
+            $phraseEng = strtolower($phraseEng);
+            echo "<div class=\"main-content-container\"><main><h2>We did not find any $language words that $phraseEng</h2><p>Please check the spelling or try another keyword.</p><br></div></main>";
+        }
+
+        echo "<div class=\"ads ads2\">$ads</div>";
+
+        $popularSearches = getPopularSearches($popularSearchesLimit);
+        if ($popularSearches) {
+            echo "<aside class=\"popular-searches\"><div class=\"popular-searches-container\">
+            <h3>Popular Searches</h3><ul class=\"search-list\">";
+            foreach ($popularSearches as $popularSearch) {
+                $search = $popularSearch->search;
+                if ($thisUrl === $search) {continue;};
+                $linkTitle = formatTitle($search);
+                echo "<li><a href=\"${search}\">${linkTitle}</a></li>";
+            }
+            echo "</ul></div></aside>";
+        }
+        
+    }
+}
+
+echo "</div>";
+include 'footer.php';
