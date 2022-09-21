@@ -65,6 +65,7 @@ if ($queryInputted) {
         echo "<div class=\"main-content-container\">";
         echo "<div class=\"ads in-list\">$ads</div>";
         echo "<main><h1>${phraseEng}</h1>";
+        echo "<p>Playing Scrabble with friends? Or do you have a homework with jumbled set of letters left for you to solve? Relax and let this tool do all the hard work for you. With HanapSalita.com's Anagram Solver tool, it's never been easier and faster to find all possible words with the combination of the letters you provide!</p><p>Do you want to find some words but only know some portions of it? Try our other tools: <a href='/' class='underlined'>Search Words By Parts</a> & <a href='/' class='underlined'>Crossword Solver</a>.</p>";
         echo "<section class=\"word-group-by-language\">";
 
         $thisUrl = substr($_SERVER['REQUEST_URI'], 1);
@@ -73,14 +74,17 @@ if ($queryInputted) {
         foreach ($languagesSupported as $langNum=>$language) {
             [$wordRecords, $wordRecordsNoDuplicates] = WordsDB::unscrambleWord($langNum, $query);
             $wordRecordsNoDuplicates = array_diff($wordRecordsNoDuplicates, $wordRecords);
-            $wordsFound = count($wordRecords) != 0 || count($wordRecordsNoDuplicates) != 0;
+            $wordRecordsTotal = count($wordRecords);
+            $wordRecordsNoDuplicatesTotal = count($wordRecordsNoDuplicates);
+            $wordsFound = $wordRecordTotal != 0 || $wordRecordsNoDuplicatesTotal != 0;
+            $wordsTotal = $wordRecordsTotal + $wordRecordsNoDuplicatesTotal;
 
             if ($wordsFound) {
                 ++$wordsFoundInLanguagesNum;
                 $phrase = $phraseInLang[$language];
                 
                 echo "<h2 lang=\"tl\">${phrase}</h2>";
-
+                echo "<p>Found $wordsTotal matching words.</p>";
                 echo "<section class=\"exact-matches\">";
                 echo "<h3 title=\"Words that have the same letters and of the same number of letters as in the provided keyword.\">Exact Matches</h3>";
                 if (count($wordRecords) == 0 ) { echo "<h4>No Exact Matches Found</h4>"; }
@@ -176,7 +180,7 @@ if ($queryInputted) {
                 echo "</ul></div></aside>";
             }
             
-            echo "<div class=\"ads ads2\">$ads</div>";
+            echo "<div class='ads ads2 custom-ad-1'>$customAd</div>";
 
             $popularSearches = getPopularSearches($popularSearchesLimit);
             if ($popularSearches) {
@@ -192,6 +196,25 @@ if ($queryInputted) {
             }
 
         } echo "</section>";
+
+        echo <<<_COMMENTS
+        <div id="disqus_thread" class="comments"></div>
+        <script>
+            var disqus_config = function () {
+            this.page.url = "$canonical";
+            this.page.identifier = "$thisUrl";
+            };
+
+            (function() { // DON'T EDIT BELOW THIS LINE
+            var d = document, s = d.createElement('script');
+            s.src = 'https://hanapsalita.disqus.com/embed.js';
+            s.setAttribute('data-timestamp', +new Date());
+            (d.head || d.body).appendChild(s);
+            })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+        _COMMENTS;
+
         $wordsFoundInLanguages = $wordsFoundInLanguagesNum !== 0;
         SearchStatsDB::countVisit($thisUrl, $wordsFoundInLanguages);
     }

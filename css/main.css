@@ -190,11 +190,15 @@ h2, h3, h4 {
 }
 
 
-h1 {
+h1, .book-title {
     font-family: 'Merriweather', serif;
     font-size: var(--fs-xl);
     font-weight: 900;
     line-height: 1.1;
+}
+
+.book-title {
+    font-size: 1.3rem;
 }
 
 h2 {
@@ -237,7 +241,6 @@ img {
 ul {
     list-style: none;
 }
-
 
 
 /* -----------------------------HEADER----------------------------- */
@@ -555,7 +558,7 @@ form input, form select {
     margin-top: 1em;
 }
 
-input[type="submit"] {
+input[type="submit"], .pre-order {
     background: var(--secondary);
     background: linear-gradient(120deg, var(--primary), var(--secondary));
     color: white;
@@ -566,7 +569,9 @@ input[type="submit"] {
 }
 
 input[type="submit"]:hover,
-input[type="submit"]:focus {
+input[type="submit"]:focus,
+.pre-order:hover,
+.pre-order:focus {
     background: var(--primary);
     background: linear-gradient(-120deg, var(--primary), var(--secondary));
 }
@@ -688,10 +693,13 @@ footer.main-footer {
 
 .header-container,
 .content-container,
-.footer-container,
-.popular-searches {
+.footer-container {
     max-width: 1200px;
     width: 100%;
+}
+
+.popular-searches {
+    max-width: 1200px;
 }
 
 .article {
@@ -734,13 +742,16 @@ footer.main-footer {
     padding-left: 1.7em; 
 }
 
-.main-content-container, aside, .ads {
+.main-content-container, aside, .ads, .comments {
     margin: 0.7em;
 }
 
-.ads {
-    background-color: #e0e0e0;
+.ads, .custom-ad-1 {
     border-radius: 3px;
+}
+
+.custom-ad-1 {
+    background-color: #e0e0e0;
 }
 
 .main-content-container h1 {
@@ -763,6 +774,38 @@ aside.tools {
     margin: 0.9em 4.5em 0 4.5em;
 }
 
+.custom-ad-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.custom-ad-1 #lagpas-hatinggabi-pic {
+    max-width: 150px;
+    height: auto;
+}
+
+.custom-ad-1 a {
+    text-decoration: underline;
+}
+
+.custom-ad-1 .book-details {
+    margin: 1em;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    text-align: center;
+}
+
+.custom-ad-1 {
+    border-radius: 1em;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 0.7em 1.5em;
+    margin: 1em 1.6em;
+}
+
 @media screen and (min-width: 360px) {
     aside.tools {
         margin: 1.3em 4.5em 0 4.5em;
@@ -774,7 +817,7 @@ aside.tools {
 }
 
 @media screen and (min-width: 525px) {
-    .main-content-container, aside, .ads {
+    .main-content-container, aside, .ads, .comments  {
         margin: 1em 1.6em;
     }
 
@@ -801,7 +844,7 @@ aside.tools {
 
 
 @media screen and (min-width: 800px) {
-    .main-content-container, aside, aside.tools, .ads {
+    .main-content-container, aside, aside.tools, .ads, .comments {
         margin: 1.5em 2em;
     }
     
@@ -813,6 +856,12 @@ aside.tools {
     .ads1 {
         grid-area: ads1;
         align-self: start;
+        height: calc(100% - 3em);
+    }
+
+    .ads1-wrapper {
+        position: sticky;
+        top: 25px;
     }
 
     .ads2 {
@@ -823,13 +872,14 @@ aside.tools {
     .content-container {
         display: grid;
         grid-template-columns: 350px 1fr;
-        grid-template-rows: minmax(210px, max-content) minmax(100px, max-content) minmax(30px, max-content) auto auto;
+        grid-template-rows: minmax(210px, max-content) minmax(100px, max-content) minmax(30px, max-content) auto auto auto;
         grid-template-areas:
         "side-high main"
         "side main"
         "ads1 main"
         "ads1 ads2"
-        "ads1 below";
+        "ads1 below"
+        "comments comments";
     }
 
     .main-content-container {
@@ -850,6 +900,11 @@ aside.tools {
         grid-area: below;
     }
 
+    .comments {
+        grid-area: comments;
+        margin: 1em 3em;
+    }
+
     .tools, aside.tools {
         margin-bottom: 0;
     }
@@ -868,3 +923,15 @@ aside.tools {
     margin-left: 0;
     margin-right: 0;
 }
+
+a.pre-order {
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 1.3em;
+}
+
+.underlined {
+    text-decoration: underline;
+}
+

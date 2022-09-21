@@ -70,13 +70,15 @@ if ($queryInputted) {
         echo "<div class=\"main-content-container\">";
         echo "<div class=\"ads in-list\">$ads</div>";
         echo "<main><h1>${phraseEngH1}</h1>";
+        echo "<p>Stuck solving a crossword puzzle? No worries! Never lose a word again with HanapSalita.com's Crossword Solver tool. Through this tool you'll be able to find words even with just an incomplete set of letters or you can search for words with similar structures.</p><p>If this tool has helped you, try our other tools: <a href='/' class='underlined'>Search Words By Parts</a> & <a href='\' class='underlined'>Unscrambler</a></p>";
 
         $thisUrl = substr($_SERVER['REQUEST_URI'], 1);
 
         $wordsFoundInLanguagesNum = 0;
         foreach ($languagesSupported as $langNum=>$language) {
             $wordRecords = WordsDB::findMissingLetters($langNum, $query);
-            $wordsFound = count($wordRecords) != 0;
+            $wordsTotal = count($wordRecords);
+            $wordsFound = $wordsTotal != 0;
 
             if ($wordsFound) {
                 ++$wordsFoundInLanguagesNum;
@@ -84,6 +86,7 @@ if ($queryInputted) {
 
                 echo "<section class=\"word-group-by-language\">";
                 echo "<h2 lang=\"tl\">${phrase}</h2>";
+                echo "<p>Found $wordsTotal matching words</p>";
 
                 $lengthStep = -1;
                 $firstStepFinished = false;
@@ -151,7 +154,7 @@ if ($queryInputted) {
             echo "</ul></div></aside>";
             }
 
-            echo "<div class=\"ads ads2\">$ads</div>";
+            echo "<div class='ads ads2 custom-ad-1'>$customAd</div>";
 
             $popularSearches = getPopularSearches($popularSearchesLimit);
             if ($popularSearches) {

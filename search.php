@@ -58,6 +58,20 @@ $endInWrapped = "<span class=\"keyword end-in\">" . $endIn . "</span>";
 $startWithUpper = strtoupper($startWith);
 $containUpper = strtoupper($contain);
 $endInUpper = strtoupper($endIn);
+$isSingleQuery = false;
+if ($startWith && !$contain && !$endIn) {
+    $isSingleQuery = true;
+    $singleQuery = $startWith;
+    $singleQueryWrapped = $startWithWrapped;
+} elseif (!$startWith && $contain && !$endIn) {
+    $isSingleQuery = true;
+    $singleQuery = $contain;
+    $singleQueryWrapped = $containWrapped;
+} elseif (!$startWith && !$contain && $endIn) {
+    $isSingleQuery = true;
+    $singleQuery = $endIn;
+    $singleQueryWrapped = $endInWrapped;
+}
 
 $wordsInLang = ["tagalog"=>"Mga Salitang", "cebuano"=>"Mga Salitang", "ilocano"=>"Sasao Nga", "hiligaynon"=>"Mga Salitang"];
 $startWithInLang = ["tagalog"=>"Nagsisimula Sa", "cebuano"=>"Nagsisimula Sa", "ilocano"=>"Agrugi Ti", "hiligaynon"=>"Nagsisimula Sa"];
@@ -161,7 +175,8 @@ include 'header.php';
 if ($queryInputted) {
     if (!$tooManyInputted) {
         $wordRecords = WordsDB::getWordsByParts($language, $startWith, $contain, $endIn, $startWithInputted, $containInputted, $endInInputted);
-        $wordsFound = count($wordRecords) != 0;
+        $wordsTotal = count($wordRecords);
+        $wordsFound = $wordsTotal != 0;
         $thisUrl = substr($_SERVER['REQUEST_URI'], 1);
         SearchStatsDB::countVisit($thisUrl, $wordsFound);
         if ($wordsFound) {
@@ -170,10 +185,13 @@ if ($queryInputted) {
             $adStep = 0;
             $itemNum = 0;
 
+            $phraseEngLowered = strtolower($phraseEng);
             echo "<div class=\"main-content-container\">";
-            echo "<div class=\"ads in-list\">$ads</div>";
+            /*echo "<div class=\"ads in-list\">$ads</div>";*/
             echo "<main><section class=\"main-content\">";
             echo "<h1 lang=\"tl\">${phrase}</h1>";
+            $tryUnscramble = $isSingleQuery ? "try <a href='unscramble_$singleQuery' class='underlined'>unscrambling $singleQueryWrapped</a> or " : "";
+            echo "<p>Found $wordsTotal $language words that ${phraseEngLowered}. Want to find all $language words that rhyme, have the same beginnings, and/or contains specific set of letters? Find them all now with HanapSalita.com's Search Words by Parts tool. With this tool you can now improve your writing, enhance your fluency, and expand your vocabulary in the $language language like never before!</p><p>Not found what you're looking for? You can ${tryUnscramble}check our <a href='/' class='underlined'>Crossword Solver</a> tool which allows you to form more complex queries.</p>";
             foreach ($wordRecords as $wordRecord) {
                 $word = $wordRecord['word']; $length = $wordRecord['length'];
                 $language = $wordRecord['lang'];
@@ -202,7 +220,7 @@ if ($queryInputted) {
                     ++$itemNum;
                     echo $endTags;
                     if ((($adStep % $adThreshold) === 0) || ($itemNum >= $itemNumQualifier)) {
-                        echo "<div class=\"ads in-list\">$ads</div>";
+                        /*echo "<div class=\"ads in-list\">$ads</div>";*/
                         $itemNum = 0;
                     }
                     echo $wordGroupHeader; echo $wordElement;
@@ -216,7 +234,7 @@ if ($queryInputted) {
                 $lengthStep = $length;
             } echo "</ul></section></section></main></div>";
 
-            echo "<div class=\"ads ads1\">$ads</div>";
+            echo "<div class='ads ads1'><div class='ads1-wrapper'>$ads</div></div>";
 
             $sublists = getSublists($thisUrl, $argsNum, $startWith, $contain, $endIn, $startWithNotNull, $containNotNull, $endInNotNull);
             if ($sublists) {
@@ -239,7 +257,7 @@ if ($queryInputted) {
             echo "<div class=\"main-content-container\"><main><h2>We did not find any $language words that $phraseEng</h2><p>Please check the spelling or try another keyword.</p><br></div></main>";
         }
 
-        echo "<div class=\"ads ads2\">$ads</div>";
+        echo "<div class='ads2 custom-ad-wrapper'>$customAd</div>";
 
         $popularSearches = getPopularSearches($popularSearchesLimit);
         if ($popularSearches) {
@@ -253,6 +271,24 @@ if ($queryInputted) {
             }
             echo "</ul></div></aside>";
         }
+
+        echo <<<_COMMENTS
+        <div id="disqus_thread" class="comments"></div>
+        <script>
+            var disqus_config = function () {
+            this.page.url = "$canonical";
+            this.page.identifier = "$thisUrl";
+            };
+
+            (function() { // DON'T EDIT BELOW THIS LINE
+            var d = document, s = d.createElement('script');
+            s.src = 'https://hanapsalita.disqus.com/embed.js';
+            s.setAttribute('data-timestamp', +new Date());
+            (d.head || d.body).appendChild(s);
+            })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+        _COMMENTS;
         
     }
 }

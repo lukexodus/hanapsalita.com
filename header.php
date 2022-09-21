@@ -3,6 +3,7 @@ require_once "model/search_stats_db.php";
 $totalVisits = SearchStatsDB::getTotalVisits();
 if (!isset($phrasePure)) {$phrasePure = "Find Words In A Breeze With HanapSalita.com";}
 $requestUriEscaped = str_replace("'", "&#39;", $_SERVER['REQUEST_URI']); 
+$canonical = "https://$_SERVER[SERVER_NAME]$SERVER_NAME$requestUriEscaped";
 ?>
 
 <!DOCTYPE html>
@@ -20,13 +21,13 @@ $requestUriEscaped = str_replace("'", "&#39;", $_SERVER['REQUEST_URI']);
 </script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="canonical" href='<?php echo "https://$_SERVER[SERVER_NAME]$requestUriEscaped"; ?>'>
+    <link rel="canonical" href='<?php echo $canonical; ?>'>
     <link rel="apple-touch-icon" sizes="180x180" href="/pics/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/pics/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/pics/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
     <title><?php echo $phrasePure; ?></title>
-    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/main.css?v=1.4" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6163324097421709"
