@@ -20,7 +20,6 @@ $ads = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsby
      style="display:block"
      data-ad-client="ca-pub-6163324097421709"
      data-ad-slot="5211819997"
-     data-ad-format="auto"
      data-full-width-responsive="true"></ins>
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});

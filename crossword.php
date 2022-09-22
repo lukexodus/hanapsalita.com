@@ -68,7 +68,7 @@ if ($queryInputted) {
     if (!$tooManyInputted && !$disallowedQueryUsed) {
 
         echo "<div class=\"main-content-container\">";
-        echo "<div class=\"ads in-list\">$ads</div>";
+        /*echo "<div class=\"ads in-list\">$ads</div>";*/
         echo "<main><h1>${phraseEngH1}</h1>";
         echo "<p>Stuck solving a crossword puzzle? No worries! Never lose a word again with HanapSalita.com's Crossword Solver tool. Through this tool you'll be able to find words even with just an incomplete set of letters or you can search for words with similar structures.</p><p>If this tool has helped you, try our other tools: <a href='/' class='underlined'>Search Words By Parts</a> & <a href='\' class='underlined'>Unscrambler</a></p>";
 
@@ -120,7 +120,7 @@ if ($queryInputted) {
                         ++$itemNum;
                         echo $endTags;
                         if ((($adStep % $adThreshold) === 0) || ($itemNum >= $itemNumQualifier)) {
-                            echo "<div class=\"ads in-list\">$ads</div>";
+                            /*echo "<div class=\"ads in-list\">$ads</div>";*/
                             $itemNum = 0;
                         }
                         echo $wordGroupHeader; echo $wordElement;
@@ -138,7 +138,7 @@ if ($queryInputted) {
                 _NOTFOUND;
             }
 
-            echo "<div class=\"ads ads1\">$ads</div>";
+            echo "<div class=\"ads ads1\"><div class='ads1-wrapper'>$ads</div></div>";
 
             $sublists = getSublists($thisUrl, null, null, null, null, null, null, null);
             if ($sublists) {

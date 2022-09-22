@@ -856,12 +856,13 @@ aside.tools {
     .ads1 {
         grid-area: ads1;
         align-self: start;
-        height: calc(100% - 3em);
+        height: calc(100% - 3em) !important;
     }
 
     .ads1-wrapper {
         position: sticky;
         top: 25px;
+        background-color: #e0e0e0;
     }
 
     .ads2 {

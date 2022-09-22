@@ -27,7 +27,7 @@ $canonical = "https://$_SERVER[SERVER_NAME]$SERVER_NAME$requestUriEscaped";
     <link rel="icon" type="image/png" sizes="16x16" href="/pics/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
     <title><?php echo $phrasePure; ?></title>
-    <link rel="stylesheet" href="css/main.css?v=1.4" />
+    <link rel="stylesheet" href="css/main.css?v=1.5" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6163324097421709"

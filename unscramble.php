@@ -63,7 +63,7 @@ if ($queryInputted) {
     if (!$tooManyInputted) {
 
         echo "<div class=\"main-content-container\">";
-        echo "<div class=\"ads in-list\">$ads</div>";
+        /*echo "<div class=\"ads in-list\">$ads</div>";*/
         echo "<main><h1>${phraseEng}</h1>";
         echo "<p>Playing Scrabble with friends? Or do you have a homework with jumbled set of letters left for you to solve? Relax and let this tool do all the hard work for you. With HanapSalita.com's Anagram Solver tool, it's never been easier and faster to find all possible words with the combination of the letters you provide!</p><p>Do you want to find some words but only know some portions of it? Try our other tools: <a href='/' class='underlined'>Search Words By Parts</a> & <a href='/' class='underlined'>Crossword Solver</a>.</p>";
         echo "<section class=\"word-group-by-language\">";
@@ -147,7 +147,7 @@ if ($queryInputted) {
                         ++$itemNum;
                         echo $endTags;
                         if ((($adStep % $adThreshold) === 0) || ($itemNum >= $itemNumQualifier)) {
-                            echo "<div class=\"ads in-list\">$ads</div>";
+                            /*echo "<div class=\"ads in-list\">$ads</div>";*/
                             $itemNum = 0;
                         }
                         echo $wordGroupHeader; echo $wordElement;
@@ -165,7 +165,7 @@ if ($queryInputted) {
                 _NOTFOUND;
             }
 
-            echo "<div class=\"ads ads1\">$ads</div>";
+            echo "<div class=\"ads ads1\"><div class='ads1-wrapper'>$ads</div></div>";
 
             $sublists = getSublists($thisUrl, null, null, null, null, null, null, null);
             if ($sublists) {
