@@ -24,8 +24,8 @@
         <h1>Adblock Detected...</h1></header>
     </div>
     <div class="popup-description">
-        <p><span class="description-primary-text">It looks like you're using an ad blocker. That's okay.  Who doesn't?</span><br>
-        <span class="description-subtext">But without advertising-income, we can't keep this site free to use.</span></p>
+        <p>Hi!<br>
+Developing and maintaining a website like this takes a lot of time, effort, and resources. I would like this website to be freely accessible as long as it can, but currently my only source of funds come from advertisements. If this website has helped you, please consider whitelisting this site on your ad blocker. That would be greatly appreciated!</p>
     </div>
     <div class="button"><button id="i-understand-button" class="whitelist">I understand, I have disabled my ad blocker.</button></div>
 </div>
