@@ -76,7 +76,7 @@ if ($queryInputted) {
             $wordRecordsNoDuplicates = array_diff($wordRecordsNoDuplicates, $wordRecords);
             $wordRecordsTotal = count($wordRecords);
             $wordRecordsNoDuplicatesTotal = count($wordRecordsNoDuplicates);
-            $wordsFound = $wordRecordTotal != 0 || $wordRecordsNoDuplicatesTotal != 0;
+            $wordsFound = $wordRecordsTotal != 0 || $wordRecordsNoDuplicatesTotal != 0;
             $wordsTotal = $wordRecordsTotal + $wordRecordsNoDuplicatesTotal;
 
             if ($wordsFound) {
@@ -180,7 +180,7 @@ if ($queryInputted) {
                 echo "</ul></div></aside>";
             }
             
-            echo "<div class='ads ads2 custom-ad-1'>$customAd</div>";
+            echo "<div class='ads2 custom-ad-wrapper'>$customAd</div>";
 
             $popularSearches = getPopularSearches($popularSearchesLimit);
             if ($popularSearches) {

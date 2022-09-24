@@ -1,0 +1,95 @@
+\    <footer class="main-footer">
+        <div class="footer-container">
+            <aside>
+                <div id="copyright">
+                &copy; 2022<?php echo date("Y") !== "2022" ? "-" . date("Y") : ""; ?> HanapSalita
+                </div>
+            </aside>
+            <aside class="footer-nav">
+                <ul>
+                    <li><a href="/privacy">Privacy Policy</a></li>&nbsp;|&nbsp;<li><a href="/about#contact">Contact</a></li>
+                </ul>
+            </aside>
+        </div>
+    </footer>
+</div>
+
+<div class="popup-container" id="popup">
+    <img id="close-button" class="close" src="/pics/close.svg">
+    <div class="popup-title">
+        <img src="/pics/sad-face.svg" class="popup-icon-img">
+        <header class="popup-header"><div class="popup-icon">
+        <h1>Adblock Detected...</h1></header>
+    </div>
+    <div class="popup-description">
+        <p><span class="description-primary-text">It looks like you're using an ad blocker. That's okay.  Who doesn't?</span><br>
+        <span class="description-subtext">But without advertising-income, we can't keep this site free to use.</span></p>
+    </div>
+    <div class="button"><button id="i-understand-button" class="whitelist">I understand, I have disabled my ad blocker.</button></div>
+</div>
+
+<script src="/js/blockadblock.js"></script>
+
+<script>
+var detector = function() {
+	setTimeout(function() {
+		if(!document.getElementsByClassName) return;
+		var ads =
+		document.getElementsByClassName('banner_ad'),
+		ad = ads[ads.length - 1];
+
+		if(!ad || ad.innerHTML.length == 0 
+		|| ad.clientHeight === 0) {
+			console.log('Ad Blocker Detected');
+		} else {
+			console.log('No Ad Blocker');
+		}
+	}, 2000);
+}
+
+if (typeof blockAdBlock != 'undefined' && window.addEventListener) {
+    window.addEventListener('load', detector, false);
+}
+
+const allContainer = document.getElementById('all-container');
+const popup = document.getElementById('popup');
+const closeButton = document.getElementById('close-button');
+const iUnderstandButton = document.getElementById('i-understand-button');
+function openPopup() {
+allContainer.classList.toggle('blur');
+popup.classList.toggle('open-popup');
+}
+function closePopup() {
+allContainer.classList.toggle('blur');
+popup.classList.toggle('open-popup');
+if (blockAdBlock) { setTimeout(blockAdBlock.check, 17000); }
+else {}
+}
+
+closeButton.addEventListener('click', closePopup);
+iUnderstandButton.addEventListener('click', closePopup);
+
+function adBlockNotDetected() {
+console.log('No Ad Blocker Detected');
+
+}
+function adBlockDetected() {
+console.log('Ad Blocker Detected');
+openPopup();
+}
+
+if(typeof blockAdBlock === 'undefined') {
+console.log('blockAdBlock is undefined');
+adBlockDetected();
+} else {
+blockAdBlock.onDetected(adBlockDetected);
+blockAdBlock.onNotDetected(adBlockNotDetected);
+}
+
+blockAdBlock.setOption({
+    debug: true
+});
+</script>
+
+</body>
+</html>

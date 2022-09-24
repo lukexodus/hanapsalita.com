@@ -154,7 +154,7 @@ if ($queryInputted) {
             echo "</ul></div></aside>";
             }
 
-            echo "<div class='ads ads2 custom-ad-1'>$customAd</div>";
+            echo "<div class='ads2 custom-ad-wrapper'>$customAd</div>";
 
             $popularSearches = getPopularSearches($popularSearchesLimit);
             if ($popularSearches) {

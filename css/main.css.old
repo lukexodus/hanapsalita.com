@@ -254,7 +254,7 @@ ul {
 
 header.main-header {
     background-color: var(--header-bg);
-    width: 100vw;
+    width: 100%;
     display: flex;
     justify-content: center;
 }
@@ -693,13 +693,10 @@ footer.main-footer {
 
 .header-container,
 .content-container,
-.footer-container {
-    max-width: 1200px;
-    width: 100%;
-}
-
+.footer-container,
 .popular-searches {
     max-width: 1200px;
+    width: 100%;
 }
 
 .article {
@@ -856,12 +853,13 @@ aside.tools {
     .ads1 {
         grid-area: ads1;
         align-self: start;
-        height: calc(100% - 3em) !important;
+        height: calc(100% - 3em);
     }
 
     .ads1-wrapper {
         position: sticky;
         top: 25px;
+        background-color: #e0e0e0;
     }
 
     .ads2 {
