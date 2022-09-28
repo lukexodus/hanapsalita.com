@@ -24,5 +24,6 @@ $ads = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsby
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>';
+$ads = '';
 $customAd = "<div class='custom-ad-1'><img src='pics/lagpas-hatinggabi.webp' id='lagpas-hatinggabi-pic'><div class='book-details'><span class='book-title'>\"Lagpas Hatinggabi\"</span><span>Aklat ni <a href='https://josefinoserve.wordpress.com/'>Josefino Servé</a><br><a class='pre-order' href='https://bit.ly/3DJ2GwH'>Order&nbsp;Now!</a></span></div></div>";
 

@@ -230,16 +230,20 @@ h4 {
 }
 
 a {
+    color: #2965a8;
     text-decoration: none;
-    color: var(--body-fc);
 }
 
-.article a, .word-lists a {
-    color: #094377;
+.sublists a, .popular-searches a {
+    color: var(--body-fc);
 }
 
 a:hover {
     text-decoration: underline;
+}
+
+.footer-nav a {
+    color: var(--body-fc);
 }
 
 nav a:hover {
@@ -709,6 +713,8 @@ footer.main-footer {
 
 .article {
     max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .word-lists {
@@ -792,6 +798,10 @@ aside.tools {
 
 .custom-ad-1 a {
     text-decoration: underline;
+}
+
+.book-author a {
+    color: var(--body-fc);
 }
 
 .custom-ad-1 .book-details {
@@ -922,8 +932,15 @@ aside.tools {
         margin: 0 auto;
         padding: 0 1.5em;
     }
+
+    .article-bordered {
+        margin-left: auto;
+        margin-right: auto;
+    }
 }
 
+
+/* ----------------------------- OVERRIDE ----------------------------- */
 .in-list {
     margin-left: 0;
     margin-right: 0;
@@ -934,6 +951,7 @@ a.pre-order {
     border-radius: 5px;
     display: inline-block;
     margin-top: 1.3em;
+    color: white;
 }
 
 .underlined {
@@ -1000,4 +1018,12 @@ img.close:hover {
     opacity: 1;
     transition: 0.5s;
     top: 45%;
+}
+
+/* ----------------------------- SPECIFICS ----------------------------- */
+.article-bordered {
+    border: solid 1px rgba(0, 0, 0, 0.3);
+    border-radius: 1rem;
+    padding: 1em;
+    box-shadow: 1px 1px 1.3px 0 rgba(0, 0, 0, 0.3);
 }
