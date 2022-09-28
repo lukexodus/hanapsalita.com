@@ -25,7 +25,7 @@
     </div>
     <div class="popup-description">
         <p>Hi!<br>
-Developing and maintaining a website like this takes a lot of time, effort, and resources. I would like this website to be freely accessible as long as it can, but currently my only source of funds come from advertisements. If this website has helped you, please consider whitelisting this site on your ad blocker. That would be greatly appreciated!</p>
+Developing and maintaining a website like this takes a lot of time, effort, and resources. I would like this website to be freely accessible as long as it can, but currently my only source of funds come from advertisements. If this website has helped you, please consider whitelisting this site on your ad blocker. That would be greatly appreciated!</p><small>Please reload the site after whitelisting.</small>
     </div>
     <div class="button"><button id="i-understand-button" class="whitelist">I understand, I have disabled my ad blocker.</button></div>
 </div>

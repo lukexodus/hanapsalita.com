@@ -594,6 +594,7 @@ form input[type="text"]:focus {
 
 .form-wrapper small {
     text-align: center;
+    font-size: 0.95rem;
 }
 
 .crossword-solver .form-wrapper {

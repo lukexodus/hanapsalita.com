@@ -47,7 +47,7 @@ function getSublists(string $requestUri, $argsNum, $startWith, $contain, $endIn,
 {
     $limit = 18;
     $targetCharsRegex = "[a-z\-']";
-    $targetCharsRegexZeroToOne = "[a-z\-']{0,1}";
+    // $targetCharsRegexZeroToOne = "[a-z\-']{0,1}";
     $targetCharsRegexZeroToNum = "[a-z\-']{0,2}";
     $targetCharsRegexAtLeastOne = "[a-z\-']+";
     $tableName = "search_stats";
@@ -56,19 +56,19 @@ function getSublists(string $requestUri, $argsNum, $startWith, $contain, $endIn,
     if (isset($argsNum)) {
         if ($argsNum === 1) {
             if ($startWithNotNull) {
-                return getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($requestUri .= $targetCharsRegex), null, null, false);
+                return getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($requestUri .= $targetCharsRegex), null, null, false, null);
             } elseif ($containNotNull) {
                 if (preg_match("/^((tagalog|cebuano|ilocano|hiligaynon)_words_that_contain_)(${targetCharsRegexAtLeastOne})$/", $requestUri, $matches)) {
                     $extendBefore = $matches[1] . $targetCharsRegex . $contain;
                     $extendAfter = $matches[1] . $contain . $targetCharsRegex;
-                    $records1 = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($extendBefore), null, null, false);
-                    $records2 = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($extendAfter), null, null, false);
+                    $records1 = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($extendBefore), null, null, false, null);
+                    $records2 = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($extendAfter), null, null, false, null);
                     return array_merge($records2, $records1);
                 }
             } elseif ($endInNotNull) {
                 if (preg_match("/^((tagalog|cebuano|ilocano|hiligaynon)_words_that_end_in_)(${targetCharsRegexAtLeastOne})$/", $requestUri, $matches)) {
                     $extendBefore = $matches[1] . $targetCharsRegex . $endIn;
-                    return getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($extendBefore), null, null, false);
+                    return getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($extendBefore), null, null, false, null);
                 }
             }
         } elseif ($argsNum === 2) {
@@ -77,7 +77,7 @@ function getSublists(string $requestUri, $argsNum, $startWith, $contain, $endIn,
                     $firstPart = $matches[1];
                     $secondPart = $matches[4];
                     $searchRegex = $firstPart . $targetCharsRegexAtLeastOne . $secondPart . $targetCharsRegexAtLeastOne;
-                    $records = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($searchRegex), null, null, false);
+                    $records = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($searchRegex), null, null, false, "RAND()");
 
                     $recordsSorted = [];
                     $regexList = ["/^${firstPart}${startWith}${targetCharsRegexZeroToNum}${secondPart}${targetCharsRegexZeroToNum}${contain}${targetCharsRegexZeroToNum}$/", "/^${firstPart}${startWith}${targetCharsRegexZeroToNum}${secondPart}${targetCharsRegexAtLeastOne}$/", "/^${firstPart}${targetCharsRegexAtLeastOne}${secondPart}${targetCharsRegexZeroToNum}${contain}${targetCharsRegexZeroToNum}$/"];
@@ -110,7 +110,7 @@ function getSublists(string $requestUri, $argsNum, $startWith, $contain, $endIn,
                     $firstPart = $matches[1];
                     $secondPart = $matches[4];
                     $searchRegex = $firstPart . $targetCharsRegexAtLeastOne . $secondPart . $targetCharsRegexAtLeastOne;
-                    $records = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($searchRegex), null, null, false);
+                    $records = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($searchRegex), null, null, false, "RAND()");
 
                     $recordsSorted = [];
                     $regexList = ["/^${firstPart}${startWith}${targetCharsRegexZeroToNum}${secondPart}${targetCharsRegexZeroToNum}${endIn}$/", "/^${firstPart}${startWith}${targetCharsRegexZeroToNum}${secondPart}${targetCharsRegexAtLeastOne}$/", "/^${firstPart}${targetCharsRegexAtLeastOne}${secondPart}${targetCharsRegexZeroToNum}${endIn}$/"];
@@ -143,7 +143,7 @@ function getSublists(string $requestUri, $argsNum, $startWith, $contain, $endIn,
                     $firstPart = $matches[1];
                     $secondPart = $matches[4];
                     $searchRegex = $firstPart . $targetCharsRegexAtLeastOne . $secondPart . $targetCharsRegexAtLeastOne;
-                    $records = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($searchRegex), null, null, false);
+                    $records = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($searchRegex), null, null, false, "RAND()");
 
                     $recordsSorted = [];
                     $regexList = ["/^${firstPart}${targetCharsRegexZeroToNum}${contain}${targetCharsRegexZeroToNum}${secondPart}${targetCharsRegexZeroToNum}${endIn}$/", "/^${firstPart}${targetCharsRegexZeroToNum}${contain}${targetCharsRegexZeroToNum}${secondPart}${targetCharsRegexAtLeastOne}$/", "/^${firstPart}${targetCharsRegexAtLeastOne}${secondPart}${targetCharsRegexZeroToNum}${endIn}$/"];
@@ -178,7 +178,7 @@ function getSublists(string $requestUri, $argsNum, $startWith, $contain, $endIn,
                 $secondPart = $matches[4];
                 $thirdPart = $matches[6];
                 $searchRegex = $firstPart . $targetCharsRegexAtLeastOne . $secondPart . $targetCharsRegexAtLeastOne . $thirdPart . $targetCharsRegexAtLeastOne;
-                $records = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($searchRegex), null, null, false);
+                $records = getRecordsUseRegex($tableName, $columnName, wrapWithCaretDollar($searchRegex), null, null, false, "RAND()");
 
                 $recordsSorted = [];
                 $regexList = ["/^${firstPart}${startWith}${targetCharsRegexZeroToNum}${secondPart}${targetCharsRegexZeroToNum}${contain}${targetCharsRegexZeroToNum}${thirdPart}${targetCharsRegexZeroToNum}${endIn}$/", "/^${firstPart}${startWith}${targetCharsRegexZeroToNum}${secondPart}${targetCharsRegexZeroToNum}${contain}${targetCharsRegexZeroToNum}${thirdPart}${targetCharsRegexAtLeastOne}$/", "/^${firstPart}${startWith}${targetCharsRegexZeroToNum}${secondPart}${targetCharsRegexAtLeastOne}${thirdPart}${targetCharsRegexZeroToNum}${endIn}$/", "/^${firstPart}${targetCharsRegexAtLeastOne}${secondPart}${targetCharsRegexZeroToNum}${contain}${targetCharsRegexZeroToNum}${thirdPart}${targetCharsRegexZeroToNum}${endIn}$/", "/^${firstPart}${startWith}${targetCharsRegexZeroToNum}${secondPart}${targetCharsRegexAtLeastOne}${thirdPart}${targetCharsRegexAtLeastOne}$/", "/^${firstPart}${targetCharsRegexAtLeastOne}${secondPart}${targetCharsRegexZeroToNum}${contain}${targetCharsRegexZeroToNum}${thirdPart}${targetCharsRegexAtLeastOne}$/", "/^${firstPart}${targetCharsRegexAtLeastOne}${secondPart}${targetCharsRegexAtLeastOne}${thirdPart}${targetCharsRegexZeroToNum}${endIn}$/"];
@@ -210,9 +210,9 @@ function getSublists(string $requestUri, $argsNum, $startWith, $contain, $endIn,
     }
     else {
         if (str_starts_with($requestUri, "unscramble_")) {
-            return getRecordsUseRegex($tableName, $columnName, "^unscramble_", null, $limit, false);
+            return getRecordsUseRegex($tableName, $columnName, "^unscramble_", null, $limit, false, "RAND()");
         } elseif (str_starts_with($requestUri, "find_words_with_missing_letters_")) {
-            return getRecordsUseRegex($tableName, $columnName, "^find_words_with_missing_letters_", null, $limit, false);
+            return getRecordsUseRegex($tableName, $columnName, "^find_words_with_missing_letters_", null, $limit, false, "RAND()");
         }
     }
 }

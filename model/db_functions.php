@@ -54,13 +54,14 @@ function getRecords($table, $column, $value, $exclude, $limit, bool $getRowcount
     
 }
 
-function getRecordsUseRegex($table, $column, $value, $exclude, $limit, bool $getRowcount) {
+function getRecordsUseRegex($table, $column, $value, $exclude, $limit, bool $getRowcount, $orderBy) {
     require_once "search_uri.php";
 
     $db = Database::getDB();
     $excludeSQL = isset($exclude) ? " AND ${column} NOT REGEXP :exclude" : "";
     $limitSQL = isset($limit) ? " LIMIT ${limit}" : "";
-    $selectFromTableSQL = "SELECT search FROM $table WHERE ${column} REGEXP :val${excludeSQL} ORDER BY visits DESC, search${limitSQL}";
+    $orderBySQL = isset($orderBy) ? " ORDER BY ${orderBy}" : "";
+    $selectFromTableSQL = "SELECT search FROM $table WHERE ${column} REGEXP :val${excludeSQL}${orderBySQL}${limitSQL}";
     $statement = $db->prepare($selectFromTableSQL);
     $statement->bindValue(":val", $value, PDO::PARAM_STR);
     if (isset($exclude)) {

@@ -2,7 +2,7 @@
 $languagesSupported = [1=>"tagalog"];  // , 2=>"cebuano", 3=>"ilocano", 4=>"hiligaynon"
 $categories = ["PN"=>"Proper Noun", "V"=>"Verb", "C"=>"Verb Conjugation", "I"=>"Interjection"];
 $categoryClassesOptions = ["PN"=>"proper-noun", "V"=>"verb", "C"=>"verb-conjugation", "I"=>"interjection"];
-$popularSearchesLimit = 5;
+$popularSearchesLimit = 10;
 $searchToolTitle = "Search Words By Parts";
 $unscrambleToolTitle = "Anagram Solver";
 $unscrambleToolSubtitle = "Unscramble Letters To Find Words";

@@ -191,7 +191,7 @@ if ($queryInputted) {
             echo "<main><section class=\"main-content\">";
             echo "<h1 lang=\"tl\">${phrase}</h1>";
             $tryUnscramble = $isSingleQuery ? "try <a href='unscramble_$singleQuery' rel='nofollow' class='underlined'>unscrambling $singleQueryWrapped</a> or " : "";
-            echo "<p>Found $wordsTotal $language words that ${phraseEngLowered}. Want to find all $language words that rhyme, have the same beginnings, and/or contains specific set of letters? Find them all now with HanapSalita.com's Search Words by Parts tool. With this tool you can now improve your writing, enhance your fluency, and expand your vocabulary in the $language language like never before!</p><p>Not found what you're looking for? You can ${tryUnscramble}check our <a href='/' class='underlined'>Crossword Solver</a> tool which allows you to form more complex queries.</p>";
+            echo "<p>Found $wordsTotal $language words that ${phraseEngLowered}. Want to find all $language words that rhyme, have the same beginnings, and/or contains specific set of letters? Find them all now with HanapSalita.com's Search Words by Parts tool. With this tool you can now improve your writing, enhance your fluency, and expand your vocabulary in the $language language like never before!</p><p>Not found what you're looking for? You can ${tryUnscramble}check our <a href='/#crossword-solver' class='underlined'>Crossword Solver</a> tool which allows you to form more complex queries.</p>";
             foreach ($wordRecords as $wordRecord) {
                 $word = $wordRecord['word']; $length = $wordRecord['length'];
                 $language = $wordRecord['lang'];

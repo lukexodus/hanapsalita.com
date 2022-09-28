@@ -70,7 +70,7 @@ if ($queryInputted) {
         echo "<div class=\"main-content-container\">";
         /*echo "<div class=\"ads in-list\">$ads</div>";*/
         echo "<main><h1>${phraseEngH1}</h1>";
-        echo "<p>Stuck solving a crossword puzzle? No worries! Never lose a word again with HanapSalita.com's Crossword Solver tool. Through this tool you'll be able to find words even with just an incomplete set of letters or you can search for words with similar structures.</p><p>If this tool has helped you, try our other tools: <a href='/' class='underlined'>Search Words By Parts</a> & <a href='\' class='underlined'>Unscrambler</a></p>";
+        echo "<p>Stuck solving a crossword puzzle? No worries! Never lose a word again with HanapSalita.com's Crossword Solver tool. Through this tool you'll be able to find words even with just an incomplete set of letters or you can search for words with similar structures.</p><p>If this tool has helped you, try our other tools: <a href='/#search-by-parts' class='underlined'>Search Words By Parts</a> & <a href='\#unscrambler' class='underlined'>Unscrambler</a></p>";
 
         $thisUrl = substr($_SERVER['REQUEST_URI'], 1);
 
@@ -168,6 +168,24 @@ if ($queryInputted) {
                 }
                 echo "</ul></div></aside>";
             }
+
+        echo <<<_COMMENTS
+        <div id="disqus_thread" class="comments"></div>
+        <script>
+            var disqus_config = function () {
+            this.page.url = "$canonical";
+            this.page.identifier = "$thisUrl";
+            };
+
+            (function() { // DON'T EDIT BELOW THIS LINE
+            var d = document, s = d.createElement('script');
+            s.src = 'https://hanapsalita.disqus.com/embed.js';
+            s.setAttribute('data-timestamp', +new Date());
+            (d.head || d.body).appendChild(s);
+            })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+        _COMMENTS;
 
         }
         $wordsFoundInLanguages = $wordsFoundInLanguagesNum !== 0;

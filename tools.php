@@ -75,7 +75,7 @@ include 'header.php';
 
 <?php
 
-$popularSearches = getPopularSearches(10);
+$popularSearches = getPopularSearches(15);
 if ($popularSearches) {
     echo "<aside class=\"popular-searches\" id=\"ps\"><div class=\"popular-searches-container\"><h3>Popular Searches</h3><ul class=\"search-list\">";
     foreach ($popularSearches as $popularSearch) {

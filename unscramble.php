@@ -65,7 +65,7 @@ if ($queryInputted) {
         echo "<div class=\"main-content-container\">";
         /*echo "<div class=\"ads in-list\">$ads</div>";*/
         echo "<main><h1>${phraseEng}</h1>";
-        echo "<p>Playing Scrabble with friends? Or do you have a homework with jumbled set of letters left for you to solve? Relax and let this tool do all the hard work for you. With HanapSalita.com's Anagram Solver tool, it's never been easier and faster to find all possible words with the combination of the letters you provide!</p><p>Do you want to find some words but only know some portions of it? Try our other tools: <a href='/' class='underlined'>Search Words By Parts</a> & <a href='/' class='underlined'>Crossword Solver</a>.</p>";
+        echo "<p>Playing Scrabble with friends? Or do you have a homework with jumbled set of letters left for you to solve? Relax and let this tool do all the hard work for you. With HanapSalita.com's Anagram Solver tool, it's never been easier and faster to find all possible words with the combination of the letters you provide!</p><p>Do you want to find some words but only know some portions of it? Try our other tools: <a href='/#search-by-parts' class='underlined'>Search Words By Parts</a> & <a href='/#crossword-solver' class='underlined'>Crossword Solver</a>.</p>";
         echo "<section class=\"word-group-by-language\">";
 
         $thisUrl = substr($_SERVER['REQUEST_URI'], 1);
@@ -120,43 +120,49 @@ if ($queryInputted) {
                 $adStep = 0;
                 $itemNum = 0;
 
-                foreach ($wordRecordsNoDuplicates as $wordRecordNoDuplicate) {
-                    $word = $wordRecordNoDuplicate->word;
-                    $length = $wordRecordNoDuplicate->length;
-                    $wordLanguage = ucfirst($languagesSupported[$wordRecordNoDuplicate->lang]);
-                    $verbBaseForm = $wordRecordNoDuplicate->verb_base_form;
-                    $category = $categories[$wordRecordNoDuplicate->category];
-                    $classes = ["word-unit"];
-                    if (in_array($wordRecordNoDuplicate->category, array_keys($categories), true)) { $classes[] = $categoryClassesOptions[$wordRecordNoDuplicate->category]; }
-                    $classes[] = "no-duplicates";
-                    $classesString = implode(" ", $classes);
-                    $wordInfo = "title=\"${category}";
-                    if ($category === "Verb Conjugation") {
-                        $wordInfo .= " | Base Form: ${verbBaseForm}\"";
-                    }
-                    elseif ($category === "Verb") {
-                        $wordInfo .= " | In Base Form\"";
-                    }
-                    else { $wordInfo .= "\""; }
-                    $wordElement = "<li lang=\"tl\"><span class=\"${classesString}\" ${wordInfo}>${word}</span></li>";
-                    $endTags = $firstStepFinished ? "</ul></section>": "";
-                    $wordGroupHeader = "<section class=\"word-group-by-length\"><h4>$length Letter <span class=\"hidden\">${wordLanguage}</span> Words</h4><ul class=\"word-list\">";
-
-                    if ($length !== $lengthStep) {
-                        ++$adStep;
-                        ++$itemNum;
-                        echo $endTags;
-                        if ((($adStep % $adThreshold) === 0) || ($itemNum >= $itemNumQualifier)) {
-                            /*echo "<div class=\"ads in-list\">$ads</div>";*/
-                            $itemNum = 0;
+                if (count($wordRecordsNoDuplicates) == 0 ) { echo "<h4>No Close Matches Found</h4>"; }
+                else {
+                    foreach ($wordRecordsNoDuplicates as $wordRecordNoDuplicate) {
+                        $word = $wordRecordNoDuplicate->word;
+                        $length = $wordRecordNoDuplicate->length;
+                        $wordLanguage = ucfirst($languagesSupported[$wordRecordNoDuplicate->lang]);
+                        $verbBaseForm = $wordRecordNoDuplicate->verb_base_form;
+                        $category = $categories[$wordRecordNoDuplicate->category];
+                        $classes = ["word-unit"];
+                        if (in_array($wordRecordNoDuplicate->category, array_keys($categories), true)) { $classes[] = $categoryClassesOptions[$wordRecordNoDuplicate->category]; }
+                        $classes[] = "no-duplicates";
+                        $classesString = implode(" ", $classes);
+                        $wordInfo = "title=\"${category}";
+                        if ($category === "Verb Conjugation") {
+                            $wordInfo .= " | Base Form: ${verbBaseForm}\"";
                         }
-                        echo $wordGroupHeader; echo $wordElement;
-                    }
-                    else { echo $wordElement; }
-
-                    $firstStepFinished = true; 
-                    $lengthStep = $length;
-                } echo "</ul></section></section></main></div>";
+                        elseif ($category === "Verb") {
+                            $wordInfo .= " | In Base Form\"";
+                        }
+                        else { $wordInfo .= "\""; }
+                        $wordElement = "<li lang=\"tl\"><span class=\"${classesString}\" ${wordInfo}>${word}</span></li>";
+                        $endTags = $firstStepFinished ? "</ul></section>": "";
+                        $wordGroupHeader = "<section class=\"word-group-by-length\"><h4>$length Letter <span class=\"hidden\">${wordLanguage}</span> Words</h4><ul class=\"word-list\">";
+    
+                        if ($length !== $lengthStep) {
+                            ++$adStep;
+                            ++$itemNum;
+                            echo $endTags;
+                            if ((($adStep % $adThreshold) === 0) || ($itemNum >= $itemNumQualifier)) {
+                                // echo "<div class=\"ads in-list\">$ads</div>";
+                                $itemNum = 0;
+                            }
+                            echo $wordGroupHeader; echo $wordElement;
+                        }
+                        else { echo $wordElement; }
+    
+                        $firstStepFinished = true; 
+                        $lengthStep = $length;
+                }
+                
+                } echo "</ul>";
+                echo "</section></section>";
+                echo "</main></div>";
             }
 
             else {
