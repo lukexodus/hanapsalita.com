@@ -129,9 +129,11 @@ $phrasePure .= " | Search Words By Parts";
 
 $action = "search-by-parts";
 include 'header.php';
+//echo "<div class=\"ads\">$ads2</div>";
 ?>
 
 <div class="content-container">
+<div class="ads ads-block"><?php echo $ads; ?></div>
 <aside class="tools">
     <div class="tools-container">
         <div class="tool-container search-by-parts">
@@ -187,7 +189,7 @@ if ($queryInputted) {
 
             $phraseEngLowered = strtolower($phraseEng);
             echo "<div class=\"main-content-container\">";
-            /*echo "<div class=\"ads in-list\">$ads</div>";*/
+            //echo "<div class=\"ads in-list\">$ads</div>";
             echo "<main><section class=\"main-content\">";
             echo "<h1 lang=\"tl\">${phrase}</h1>";
             $tryUnscramble = $isSingleQuery ? "try <a href='unscramble_$singleQuery' rel='nofollow' class='underlined'>unscrambling $singleQueryWrapped</a> or " : "";
@@ -220,7 +222,7 @@ if ($queryInputted) {
                     ++$itemNum;
                     echo $endTags;
                     if ((($adStep % $adThreshold) === 0) || ($itemNum >= $itemNumQualifier)) {
-                        /*echo "<div class=\"ads in-list\">$ads</div>";*/
+                        echo "<div class=\"ads in-list\">$adsInArticle</div>";
                         $itemNum = 0;
                     }
                     echo $wordGroupHeader; echo $wordElement;
@@ -261,7 +263,8 @@ if ($queryInputted) {
 
         echo "<div class='ads2 custom-ad-wrapper'>$customAd</div>";
 
-        $popularSearches = getPopularSearches($popularSearchesLimit);
+        //$popularSearches = getPopularSearches($popularSearchesLimit);
+        $popularSearches = null;
         if ($popularSearches) {
             echo "<aside class=\"popular-searches\"><div class=\"popular-searches-container\">
             <h3>Popular Searches</h3><ul class=\"search-list\">";
@@ -273,24 +276,6 @@ if ($queryInputted) {
             }
             echo "</ul></div></aside>";
         }
-
-        echo <<<_COMMENTS
-        <div id="disqus_thread" class="comments"></div>
-        <script>
-            var disqus_config = function () {
-            this.page.url = "$canonical";
-            this.page.identifier = "$thisUrl";
-            };
-
-            (function() { // DON'T EDIT BELOW THIS LINE
-            var d = document, s = d.createElement('script');
-            s.src = 'https://hanapsalita.disqus.com/embed.js';
-            s.setAttribute('data-timestamp', +new Date());
-            (d.head || d.body).appendChild(s);
-            })();
-        </script>
-        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-        _COMMENTS;
         
     }
 }

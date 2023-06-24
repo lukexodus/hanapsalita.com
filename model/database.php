@@ -2,7 +2,7 @@
 class Database {
     private static $dsn = 'mysql:host=localhost;port=3306;dbname=hanapsalita';
     private static $username = 'shiide';
-    private static $password = 'aikotoba';
+    private static $password = 'wode!AiK0toba';
     private static $options = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION];
     private static $db;
 

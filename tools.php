@@ -6,8 +6,8 @@ $totalVisits = SearchStatsDB::getTotalVisits();
 include 'header.php';
 ?>
 
-<!-- <div class="sf"> -->
 <div class="all-tools">
+    <div class="ads"><?php echo $ads3; ?></div>
     <div class="tools-container">
         <div class="tool-container search-by-parts" id="search-by-parts">
             <header class="tool-header">

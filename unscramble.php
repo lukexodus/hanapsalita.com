@@ -38,6 +38,7 @@ require_once 'model/word_db.php';
 ?>
 
 <div class="content-container">
+<div class="ads ads-block"><?php echo $ads2; ?></div>
 <aside class="tools">
     <div class="tools-container">
         <div class="tool-container unscrambler">
@@ -63,7 +64,7 @@ if ($queryInputted) {
     if (!$tooManyInputted) {
 
         echo "<div class=\"main-content-container\">";
-        /*echo "<div class=\"ads in-list\">$ads</div>";*/
+        //echo "<div class=\"ads in-list\">$ads</div>";
         echo "<main><h1>${phraseEng}</h1>";
         echo "<p>Playing Scrabble with friends? Or do you have a homework with jumbled set of letters left for you to solve? Relax and let this tool do all the hard work for you. With HanapSalita.com's Anagram Solver tool, it's never been easier and faster to find all possible words with the combination of the letters you provide!</p><p>Do you want to find some words but only know some portions of it? Try our other tools: <a href='/#search-by-parts' class='underlined'>Search Words By Parts</a> & <a href='/#crossword-solver' class='underlined'>Crossword Solver</a>.</p>";
         echo "<section class=\"word-group-by-language\">";
@@ -149,7 +150,7 @@ if ($queryInputted) {
                             ++$itemNum;
                             echo $endTags;
                             if ((($adStep % $adThreshold) === 0) || ($itemNum >= $itemNumQualifier)) {
-                                // echo "<div class=\"ads in-list\">$ads</div>";
+                                echo "<div class=\"ads in-list\">$adsInArticle</div>";
                                 $itemNum = 0;
                             }
                             echo $wordGroupHeader; echo $wordElement;
@@ -188,7 +189,8 @@ if ($queryInputted) {
             
             echo "<div class='ads2 custom-ad-wrapper'>$customAd</div>";
 
-            $popularSearches = getPopularSearches($popularSearchesLimit);
+            //$popularSearches = getPopularSearches($popularSearchesLimit);
+            $popularSearches = null;
             if ($popularSearches) {
                 echo "<aside class=\"popular-searches\"><div class=\"popular-searches-container\">
                 <h3>Popular Searches</h3><ul class=\"search-list\">";
@@ -203,23 +205,6 @@ if ($queryInputted) {
 
         } echo "</section>";
 
-        echo <<<_COMMENTS
-        <div id="disqus_thread" class="comments"></div>
-        <script>
-            var disqus_config = function () {
-            this.page.url = "$canonical";
-            this.page.identifier = "$thisUrl";
-            };
-
-            (function() { // DON'T EDIT BELOW THIS LINE
-            var d = document, s = d.createElement('script');
-            s.src = 'https://hanapsalita.disqus.com/embed.js';
-            s.setAttribute('data-timestamp', +new Date());
-            (d.head || d.body).appendChild(s);
-            })();
-        </script>
-        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-        _COMMENTS;
 
         $wordsFoundInLanguages = $wordsFoundInLanguagesNum !== 0;
         SearchStatsDB::countVisit($thisUrl, $wordsFoundInLanguages);

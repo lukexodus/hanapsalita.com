@@ -41,6 +41,7 @@ require_once 'model/word_db.php';
 ?>
 
 <div class="content-container">
+<div class="ads ads-block"><?php echo $ads2; ?></div>
 <aside class="tools">
     <div class="tools-container">
         <div class="tool-container crossword-solver">
@@ -68,7 +69,7 @@ if ($queryInputted) {
     if (!$tooManyInputted && !$disallowedQueryUsed) {
 
         echo "<div class=\"main-content-container\">";
-        /*echo "<div class=\"ads in-list\">$ads</div>";*/
+        //echo "<div class=\"ads in-list\">$ads</div>";
         echo "<main><h1>${phraseEngH1}</h1>";
         echo "<p>Stuck solving a crossword puzzle? No worries! Never lose a word again with HanapSalita.com's Crossword Solver tool. Through this tool you'll be able to find words even with just an incomplete set of letters or you can search for words with similar structures.</p><p>If this tool has helped you, try our other tools: <a href='/#search-by-parts' class='underlined'>Search Words By Parts</a> & <a href='\#unscrambler' class='underlined'>Unscrambler</a></p>";
 
@@ -120,7 +121,7 @@ if ($queryInputted) {
                         ++$itemNum;
                         echo $endTags;
                         if ((($adStep % $adThreshold) === 0) || ($itemNum >= $itemNumQualifier)) {
-                            /*echo "<div class=\"ads in-list\">$ads</div>";*/
+                            echo "<div class=\"ads in-list\">$adsInArticle</div>";
                             $itemNum = 0;
                         }
                         echo $wordGroupHeader; echo $wordElement;
@@ -156,7 +157,8 @@ if ($queryInputted) {
 
             echo "<div class='ads2 custom-ad-wrapper'>$customAd</div>";
 
-            $popularSearches = getPopularSearches($popularSearchesLimit);
+            //$popularSearches = getPopularSearches($popularSearchesLimit);
+            $popularSearches = null;
             if ($popularSearches) {
                 echo "<aside class=\"popular-searches\"><div class=\"popular-searches-container\">
                 <h3>Popular Searches</h3><ul class=\"search-list\">";
@@ -168,24 +170,6 @@ if ($queryInputted) {
                 }
                 echo "</ul></div></aside>";
             }
-
-        echo <<<_COMMENTS
-        <div id="disqus_thread" class="comments"></div>
-        <script>
-            var disqus_config = function () {
-            this.page.url = "$canonical";
-            this.page.identifier = "$thisUrl";
-            };
-
-            (function() { // DON'T EDIT BELOW THIS LINE
-            var d = document, s = d.createElement('script');
-            s.src = 'https://hanapsalita.disqus.com/embed.js';
-            s.setAttribute('data-timestamp', +new Date());
-            (d.head || d.body).appendChild(s);
-            })();
-        </script>
-        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-        _COMMENTS;
 
         }
         $wordsFoundInLanguages = $wordsFoundInLanguagesNum !== 0;

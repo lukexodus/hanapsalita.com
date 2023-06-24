@@ -22,12 +22,17 @@ $canonical = "https://$_SERVER[SERVER_NAME]$SERVER_NAME$requestUriEscaped";
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link rel="canonical" href='<?php echo $canonical; ?>'>
-    <link rel="apple-touch-icon" sizes="180x180" href="/pics/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/pics/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/pics/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/pics/apple-touch-icon.png?v=2.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="/pics/favicon-32x32.png?v=2.0">
+    <link rel="icon" type="image/png" sizes="16x16" href="/pics/favicon-16x16.png?v=2.0">
+    <link rel="manifest" href="/pics/site.webmanifest?v=2.0">
+    <link rel="mask-icon" href="/pics/safari-pinned-tab.svg?v=2.0" color="#5bbad5">
+    <link rel="shortcut icon" href="/pics/favicon.ico?v=2.0">
+    <meta name="msapplication-TileColor" content="#edefee">
+    <meta name="msapplication-config" content="/pics/browserconfig.xml?v=2.0">
+    <meta name="theme-color" content="#ffffff">
     <title><?php echo $phrasePure; ?></title>
-    <link rel="stylesheet" href="css/main.css?v=1.9" />
+    <link rel="stylesheet" href="css/main.css?v=2.2" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6163324097421709"
