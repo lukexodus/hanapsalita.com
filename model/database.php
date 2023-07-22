@@ -1,8 +1,8 @@
 <?php
 class Database {
     private static $dsn = 'mysql:host=localhost;port=3306;dbname=hanapsalita';
-    private static $username = 'shiide';
-    private static $password = 'wode!AiK0toba';
+    private static $username = 'hanapsalita';
+    private static $password = 'watashino!AiK0toba';
     private static $options = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION];
     private static $db;
 
@@ -16,6 +16,8 @@ class Database {
                     self::$password,
                     self::$options);
             } catch (PDOException $e) {
+                $errorMessage = $e->getMessage();
+                file_put_contents('error.log', $errorMessage);
                 self::displayError($e->getMessage());
             }
         }

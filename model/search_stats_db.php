@@ -43,6 +43,10 @@ class SearchStatsDB {
                 $totalVisits = "?";
             }
         } catch (PDOException $e) {
+            $errorMessage = $e->getMessage();
+            // echo $errorMessage;
+            // file_put_contents('error.log', $errorMessage);
+            error_log($errorMessage, 3, 'error.log');
             Database::displayError($e->getMessage());
         }
 
