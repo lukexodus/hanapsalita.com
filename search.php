@@ -189,7 +189,7 @@ if ($queryInputted) {
 
             $phraseEngLowered = strtolower($phraseEng);
             echo "<div class=\"main-content-container\">";
-            //echo "<div class=\"ads in-list\">$ads</div>";
+            // echo "<div class=\"ads in-list\">$ads</div>";
             echo "<main><section class=\"main-content\">";
             echo "<h1 lang=\"tl\">${phrase}</h1>";
             $tryUnscramble = $isSingleQuery ? "try <a href='unscramble_$singleQuery' rel='nofollow' class='underlined'>unscrambling $singleQueryWrapped</a> or " : "";
@@ -222,6 +222,7 @@ if ($queryInputted) {
                     ++$itemNum;
                     echo $endTags;
                     if ((($adStep % $adThreshold) === 0) || ($itemNum >= $itemNumQualifier)) {
+                        // adsInArticle
                         echo "<div class=\"ads in-list\">$adsInArticle</div>";
                         $itemNum = 0;
                     }
