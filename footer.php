@@ -1,10 +1,10 @@
-<div class="banner_ad"> </div>
+<div class="ad-wrapper">  </div>
 
     <footer class="main-footer">
         <div class="footer-container">
             <aside>
                 <div id="copyright">
-                &copy; 2022<?php echo date("Y") !== "2022" ? "-" . date("Y") : ""; ?> HanapSalita
+                &copy; 2022-2024 HanapSalita
                 </div>
             </aside>
             <aside class="footer-nav">
@@ -42,13 +42,12 @@ let blockAdBlockUndefined = false;
 var detector = function() {
 let currentPopupInterval = initialPopup ? popupInterval : 2000;
 setTimeout(function() {
-	if(!document.getElementsByClassName) return;
-	var ads =
-	document.getElementsByClassName('ad'),
-	ad = ads[ads.length - 1];
-        
+	if(!document.getElementsByClassName) {return;}
+	var ads = document.getElementsByClassName("ad-wrapper");
+	var ad = ads[ads.length - 1];
+
 	if(!ad || ad.innerHTML.length == 0 
-	|| ad.clientHeight === 0) {
+	|| ad.offsetWidth === 0) {
 		console.log('Ad Blocker Detected (manual)');
                 openPopup();
 	} else {
