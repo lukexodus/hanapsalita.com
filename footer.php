@@ -44,7 +44,7 @@ let currentPopupInterval = initialPopup ? popupInterval : 2000;
 setTimeout(function() {
 	if(!document.getElementsByClassName) return;
 	var ads =
-	document.getElementsByClassName('banner_ad'),
+	document.getElementsByClassName('ad'),
 	ad = ads[ads.length - 1];
         
 	if(!ad || ad.innerHTML.length == 0 
