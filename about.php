@@ -13,7 +13,7 @@ include "header.php";
         <p>HanapSalita is your ultimate word finder tool, offering you three powerful tools to scour the Filipino language: Search Words By Parts, Anagram Solver/Unscrambler, and a Crossword Solver. HanapSalita is powered by comprehensive and continually expanding word datasets. With HanapSalita, it's never been easier and more convenient to find words at your fingertips.</p>
 
         <h2>About Me</h2>
-        <p>Hi! I'm Adrian. I'm your usual grade 12 student. My native language is Ilocano but I also love learning other languages, both of human and computer languages. Other than that, I also love reading books and playing with my cat.</p>
+        <p>Hi! I'm Adrian. I'm your usual first year college student. My native language is Ilocano but I also love learning other languages, both of human and computer languages. Other than that, I also love reading books and playing with my cat.</p>
 
         <h2>We Can Work Together</h2>
         <p>I haven't graduated from college yet but I'm open to any job opportunities as long as you think that my skills are enough. I built the website using the LEMP (Linux, Engine X, MySQL, PHP) stack. I created the database using Python. Currently, I'm learning Node.js and Django. If you use another technologies, I'm quick to learn and I'll try my best to keep up.</p>
